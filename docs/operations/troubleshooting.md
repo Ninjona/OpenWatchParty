@@ -10,7 +10,7 @@ nav_order: 5
 
 1. [ ] Session server running? (`curl http://localhost:3000/health`)
 2. [ ] Plugin installed? (Check Dashboard > Plugins)
-3. [ ] Script tag in Custom HTML? (Dashboard > General)
+3. [ ] Client script endpoint reachable? (`/OpenWatchParty/ClientScript` returns JavaScript)
 4. [ ] Browser cache cleared? (Ctrl+F5)
 5. [ ] Correct WebSocket URL?
 6. [ ] Firewall allowing port 3000?
@@ -30,26 +30,34 @@ nav_order: 5
 
 **Solutions:**
 
-1. **Check Custom HTML configuration**
-   - Go to Dashboard > General > Branding
-   - Verify this line is in "Custom HTML body":
+1. **Check automatic injection status first**
+   - Ensure File Transformation plugin is installed and enabled
+   - Check Jellyfin logs for OpenWatchParty transformation registration messages
+   - Confirm the endpoint loads in a browser:
+       `http://YOUR-JELLYFIN-HOST:8096/OpenWatchParty/ClientScript`
+
+2. **Use manual Custom HTML only when needed**
+   - Some Jellyfin builds expose Dashboard > General > Custom HTML body
+   - If available, add:
        ```html
        <script src="../OpenWatchParty/ClientScript"></script>
        ```
+   - If Custom HTML is not available, use automatic injection and log verification
 
-2. **Hard refresh the browser**
+3. **Hard refresh the browser**
    - Press Ctrl+F5 (Windows/Linux) or Cmd+Shift+R (Mac)
    - Or clear browser cache completely
 
-3. **Check browser console**
+4. **Check browser console**
    - Press F12 to open developer tools
    - Look for errors in the Console tab
    - Common errors:
      - `404` - Script not found (plugin not installed)
      - `CORS` - WebSocket blocked (check CORS config)
 
-4. **Verify plugin is installed**
+5. **Verify plugin and config page are accessible**
    - Dashboard > Plugins should show "OpenWatchParty"
+   - Dashboard > Plugins > My Plugins > OpenWatchParty should open the config page
    - Check Jellyfin logs for plugin load errors
 
 ### Cannot Connect to Session Server

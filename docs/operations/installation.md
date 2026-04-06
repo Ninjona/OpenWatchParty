@@ -8,7 +8,7 @@ nav_order: 1
 
 ## Prerequisites
 
-- **Jellyfin Server** 10.8.x or 10.9.x
+- **Jellyfin Server** 10.11.x (tested with 10.11.3)
 - **Docker** and **Docker Compose** (recommended)
 - **Port 3000** available for the session server
 - Admin access to Jellyfin
@@ -38,23 +38,28 @@ This starts:
 
 #### Option A: Automatic Injection (Recommended)
 
-Install [jellyfin-plugin-file-transformation](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) and restart Jellyfin. OpenWatchParty will automatically register a transformation that injects the client script into `index.html` — no configuration needed.
+Install [jellyfin-plugin-file-transformation](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) and restart Jellyfin. OpenWatchParty will automatically register a transformation that injects the client script into `index.html`.
+
+No manual HTML snippet is required when this registration succeeds.
 
 #### Option B: Manual (Custom HTML)
 
-1. Log in to Jellyfin as an administrator
-2. Go to **Dashboard** > **General**
-3. Scroll to **Custom HTML** (Branding section)
-4. Add this line to the "Custom HTML body" field:
+Use this only if automatic injection is unavailable in your setup.
+
+1. Log in to Jellyfin as an administrator.
+2. Go to **Dashboard** > **General**.
+3. If your Jellyfin build has a **Custom HTML body** field, add:
    ```html
    <script src="../OpenWatchParty/ClientScript"></script>
    ```
-5. Click **Save**
-6. Hard refresh your browser (Ctrl+F5)
+4. Click **Save**.
+5. Hard refresh your browser (Ctrl+F5).
+
+If your Jellyfin build does not expose a Custom HTML field, rely on automatic injection and verify registration in logs.
 
 ### 4. Configure the Plugin (Optional)
 
-1. Go to **Dashboard** > **Plugins** > **OpenWatchParty**
+1. Go to **Dashboard** > **Plugins** > **My Plugins** > **OpenWatchParty**
 2. Set a JWT Secret (min 32 characters) for authentication
 3. Click **Save**
 
@@ -182,7 +187,8 @@ curl http://localhost:3000/health
 
 1. Go to **Dashboard** > **Plugins**
 2. "OpenWatchParty" should appear in the plugin list
-3. Check the logs for startup messages:
+3. Open **Dashboard** > **Plugins** > **My Plugins** > **OpenWatchParty** and confirm the settings page loads
+4. Check the logs for startup messages:
    ```
    [OpenWatchParty] JWT authentication is enabled.
    ```
